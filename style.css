@@ -468,16 +468,165 @@ body:has(.home-hero) #contact {
 }
 
 .home-hero {
+  position: relative;
   padding-bottom: 96px;
+  isolation: isolate;
+}
+
+/* Background grid: vertical and horizontal lines flicker independently */
+.home-hero::before,
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 78% 30%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 90% at 78% 30%, #000 0%, transparent 70%);
+}
+
+.home-hero::before {
+  background: linear-gradient(to right, rgba(242, 241, 236, 0.075) 1px, transparent 1px) 100% 0 / 96px 96px;
+  animation: hero-grid-flicker-a 7.3s steps(1, end) infinite;
+}
+
+.home-hero::after {
+  background: linear-gradient(to bottom, rgba(242, 241, 236, 0.075) 1px, transparent 1px) 100% 0 / 96px 96px;
+  animation: hero-grid-flicker-b 5.1s steps(1, end) infinite;
+}
+
+@keyframes hero-grid-flicker-a {
+  0%   { opacity: 1; }
+  12%  { opacity: 0.55; }
+  15%  { opacity: 1; }
+  38%  { opacity: 0.7; }
+  41%  { opacity: 0.35; }
+  44%  { opacity: 0.9; }
+  67%  { opacity: 0.6; }
+  70%  { opacity: 1; }
+  88%  { opacity: 0.45; }
+  91%  { opacity: 0.85; }
+}
+
+@keyframes hero-grid-flicker-b {
+  0%   { opacity: 0.8; }
+  9%   { opacity: 1; }
+  27%  { opacity: 0.4; }
+  30%  { opacity: 0.75; }
+  33%  { opacity: 0.5; }
+  36%  { opacity: 1; }
+  58%  { opacity: 0.65; }
+  61%  { opacity: 1; }
+  82%  { opacity: 0.35; }
+  85%  { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero::before,
+  .home-hero::after {
+    animation: none;
+  }
+}
+
+/* Tool marks sitting inside grid cells (grid is anchored to the right edge) */
+.home-hero {
+  --cell: 96px;
+}
+
+.home-hero__mark {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--cell) * var(--row));
+  right: calc(var(--cell) * var(--k));
+  width: var(--cell);
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+  color: rgba(242, 241, 236, 0.26);
+  pointer-events: none;
+}
+
+.home-hero__mark svg {
+  height: 36px;
+  width: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.home-hero__mark--d svg {
+  height: 26px;
+}
+
+.home-hero__mark--e svg {
+  height: 24px;
+}
+
+.home-hero__mark svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.home-hero__mark--a svg { animation: hero-mark-flicker-a 6.1s steps(1, end) infinite; }
+.home-hero__mark--b svg { animation: hero-mark-flicker-b 8.3s steps(1, end) -2s infinite; }
+.home-hero__mark--c svg { animation: hero-mark-flicker-a 7.7s steps(1, end) -4s infinite; }
+.home-hero__mark--d svg { animation: hero-mark-flicker-b 5.4s steps(1, end) -1s infinite; }
+.home-hero__mark--e svg { animation: hero-mark-flicker-a 9.1s steps(1, end) -6s infinite; }
+
+@keyframes hero-mark-flicker-a {
+  0%   { opacity: 1; }
+  14%  { opacity: 0.35; }
+  17%  { opacity: 0.8; }
+  20%  { opacity: 0.2; }
+  23%  { opacity: 1; }
+  52%  { opacity: 0.6; }
+  55%  { opacity: 1; }
+  79%  { opacity: 0.25; }
+  83%  { opacity: 0.9; }
+}
+
+@keyframes hero-mark-flicker-b {
+  0%   { opacity: 0.7; }
+  10%  { opacity: 1; }
+  31%  { opacity: 0.3; }
+  34%  { opacity: 0.9; }
+  37%  { opacity: 0.45; }
+  41%  { opacity: 1; }
+  66%  { opacity: 0.2; }
+  70%  { opacity: 0.8; }
+  91%  { opacity: 0.5; }
+}
+
+/* Hop: the mark blinks out, jumps to another cell while dark, blinks back */
+.home-hero__mark.is-hidden {
+  display: none;
+}
+
+.home-hero__mark.is-hopping {
+  animation: hero-mark-hop 1.1s steps(1, end) 1;
+}
+
+@keyframes hero-mark-hop {
+  0%   { opacity: 1; }
+  10%  { opacity: 0; }
+  18%  { opacity: 0.8; }
+  26%  { opacity: 0; }
+  60%  { opacity: 0; }
+  68%  { opacity: 0.7; }
+  76%  { opacity: 0; }
+  84%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__mark svg,
+  .home-hero__mark.is-hopping {
+    animation: none !important;
+  }
 }
 
 .home-hero__tag {
-  margin: 0 0 1.1rem;
-  font-family: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: clamp(13px, 1.35vw, 15px);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  color: #f2f1ec;
+  margin-bottom: 32px;
 }
 
 .home-hero__title {
@@ -509,6 +658,28 @@ body:has(.home-hero) #contact {
 @media (max-width: 720px) {
   .home-hero {
     padding-bottom: 64px;
+  }
+
+  .home-hero {
+    --cell: 64px;
+  }
+
+  .home-hero::before {
+    background-size: 64px 64px;
+  }
+
+  .home-hero::after {
+    background-size: 64px 64px;
+  }
+
+  .home-hero__mark--e svg { height: 18px; }
+
+  .home-hero__mark svg {
+    height: 24px;
+  }
+
+  .home-hero__mark--d svg {
+    height: 18px;
   }
 
   .home-hero__title {
@@ -612,8 +783,10 @@ body:has(.home-hero) #contact {
 }
 
 .contact-tonik {
-  display: inline-grid;
-  gap: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 36px;
   max-width: 100%;
 }
 
@@ -622,7 +795,6 @@ body:has(.home-hero) #contact {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  width: 100%;
   font-size: clamp(15px, 2vw, 18px);
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -656,66 +828,30 @@ body:has(.home-hero) #contact {
 
 .contact-tonik-group {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
-.contact-tonik-label {
-  margin: 0;
-  font-family: ui-monospace, "SFMono-Regular", "Menlo", monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.contact-tonik-social {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  height: 32px;
-  min-height: 32px;
-  max-height: 32px;
-  padding: 0 12px;
-  background: transparent;
-  color: var(--ink-2);
+}
+
+/* Thin white LinkedIn mark + where it leads */
+.contact-tonik-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
   text-decoration: none;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  text-transform: uppercase;
-  box-sizing: border-box;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  transition: opacity 0.2s ease;
+}
+
+.contact-tonik-social svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .contact-tonik-social:hover {
-  background: var(--bg-hover);
-  border-color: #ffffff;
-  color: #ffffff;
-  opacity: 1;
-}
-
-.contact-tonik-social-name {
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
-.contact-tonik-social-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: currentColor;
+  opacity: 0.72;
 }
 
 .contact-link {
@@ -918,6 +1054,46 @@ a.about-row {
   display: block;
   text-decoration: none;
   color: inherit;
+  isolation: isolate;
+  transition: opacity 0.35s ease;
+}
+
+/* Thin arrows (stroke stays 1px even when the arrow scales up) */
+.about-row-arrow svg path {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.about-row-title {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1), font-weight 0.4s ease;
+}
+
+.about-row-icon {
+  transition: color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.about-row:hover .about-row-title,
+  a.about-row:focus-visible .about-row-title {
+    transform: translateX(12px);
+  }
+
+  a.about-row:hover .about-row-icon,
+  a.about-row:focus-visible .about-row-icon {
+    transform: translateX(6px);
+  }
+
+  .about-accordion:has(a.about-row:hover) a.about-row:not(:hover) {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.about-row,
+  .about-row-title,
+  .about-row-icon {
+    transition: none;
+  }
 }
 
 a.about-row[hidden] {
@@ -926,6 +1102,12 @@ a.about-row[hidden] {
 
 a.about-row .about-row-head {
   width: 100%;
+}
+
+/* Project list: number and arrow sit flush with the page's left/right edge */
+.about-accordion a.about-row .about-row-head {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .about-row-arrow {
@@ -1185,6 +1367,11 @@ a.about-row:focus-visible .about-row-arrow svg {
   position: relative;
 }
 
+/* Even rhythm between sections: bottom 56 + next section's top = same gap everywhere */
+#about {
+  padding-bottom: 56px;
+}
+
 /* Vertical divider centered in the 48px gap between columns */
 .about-me__col + .about-me__col::before {
   content: "";
@@ -1277,6 +1464,53 @@ a.about-row:focus-visible .about-row-arrow svg {
 .experience-timeline-item:hover .experience-timeline-marker::before {
   background: var(--ink);
   border-color: var(--ink);
+}
+
+/* Hover motion: dot grows, text eases to the right, date and plus brighten */
+.experience-timeline-marker::before {
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.experience-timeline-date,
+.experience-timeline-org {
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experience-timeline-role {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experience-timeline-toggle-icon {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-timeline-item:hover .experience-timeline-role,
+  .experience-timeline-item:hover .experience-timeline-org {
+    transform: translateX(4px);
+  }
+
+  .experience-timeline-item:hover .experience-timeline-date {
+    color: var(--ink);
+  }
+
+  .experience-timeline-item:hover .experience-timeline-org {
+    color: var(--ink-2);
+  }
+
+  .experience-timeline-item:hover .experience-timeline-toggle-icon {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-timeline-marker::before,
+  .experience-timeline-date,
+  .experience-timeline-org,
+  .experience-timeline-role,
+  .experience-timeline-toggle-icon {
+    transition: none;
+  }
 }
 
 .experience-timeline-date {

@@ -192,7 +192,7 @@
       background: transparent;
       color: var(--ink-2);
       flex-shrink: 0;
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-round::before {
@@ -202,13 +202,48 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.05);
       pointer-events: none;
-      transition: border-color 0.25s ease;
+      transition: border-color 0.3s ease, inset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Outer ring that ripples out on hover */
+    .btn-round::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .btn-round-label {
       position: relative;
       z-index: 1;
       max-width: 11ch;
+      transition: letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .splash-action {
+      transition: opacity 0.35s ease;
+      animation: splash-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .splash-action:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+
+    .splash-action-index {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    @keyframes splash-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes splash-ripple {
+      from { opacity: 0.6; transform: scale(1); }
+      to { opacity: 0; transform: scale(1.32); }
     }
 
     .btn-round--primary {
@@ -229,6 +264,36 @@
 
     .btn-round:hover::before {
       border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-round:hover,
+      .btn-round:focus-visible {
+        transform: scale(1.07);
+      }
+
+      .btn-round:hover::before,
+      .btn-round:focus-visible::before {
+        inset: 3px;
+      }
+
+      .btn-round:hover::after,
+      .btn-round:focus-visible::after {
+        animation: splash-ripple 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .btn-round:hover .btn-round-label,
+      .btn-round:focus-visible .btn-round-label {
+        letter-spacing: 0.17em;
+      }
+
+      .splash-action:hover .splash-action-index {
+        transform: translateY(-4px);
+      }
+
+      .splash-actions:has(.splash-action:hover) .splash-action:not(:hover) {
+        opacity: 0.6;
+      }
     }
 
     @media (max-width: 640px) {
