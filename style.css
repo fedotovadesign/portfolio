@@ -1252,7 +1252,7 @@ a.about-row:focus-visible .about-row-arrow svg {
 .experience-timeline-marker::before {
   content: "";
   position: absolute;
-  top: 28px;
+  top: calc(24px + (15px * 1.45 - 9px) / 2);
   right: -5px;
   width: 9px;
   height: 9px;
@@ -1274,7 +1274,7 @@ a.about-row:focus-visible .about-row-arrow svg {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: calc(15px * 1.45);
 }
 
 .experience-timeline-content {
@@ -5536,6 +5536,10 @@ body.figma-modal-open {
 
   .experience-timeline-marker {
     padding: 18px 12px;
+  }
+
+  .experience-timeline-marker::before {
+    top: calc(18px + (15px * 1.45 - 9px) / 2);
   }
 
   .experience-timeline-date {
