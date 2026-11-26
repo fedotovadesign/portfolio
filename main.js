@@ -291,7 +291,7 @@
 
 (function () {
   var PRETTY_SELECTOR =
-    ".hero-lead, .section-lead, .case-hero .section-lead, .case-hero-note, .case-block p, .case-block-subtitle, .case-block-lead, .about-item p, .about-entry-text, .project-card-text, .stat-label, .discover-box-body p, .discover-bar-label, .discover-chart-note, .develop-text, .develop-ab-caption, .case-meta dd";
+    ".hero-lead, .section-lead, .case-hero .section-lead, .case-hero-note, .case-block p, .case-block-subtitle, .case-block-lead, .about-item p, .about-entry-text, .project-card-text, .stat-label, .discover-bar-label, .discover-chart-note, .develop-text, .develop-ab-caption, .case-meta dd";
   var SHORT_WORDS =
     /^(a|an|and|as|at|be|by|for|if|in|is|it|my|no|of|on|or|so|to|up|us|we|the|via|per|out|off|but|yet|nor|how|who|why|all|any|its|she|he|am|do|with|from|into|that|this|also|both|each|not|can|may|our|your|was|were|has|have|had|than|then|them|they|their|there|over|under|about|after|before|between|through|during|without|within|along|across|among|against|toward|towards|like|such|once|while|where|when|what|which|whose|whom|because|although|though|until|unless|since|upon|onto|into|despite|except|plus|minus|near|past|plus|e\.g|i\.e|vs)$/i;
   var resizeTimer;
@@ -309,7 +309,15 @@
   }
 
   function polishText(original) {
-    var words = original.split(/\s+/);
+    // keep a "·" separator on the line of the word before it, never at a line start
+    var words = original.split(/\s+/).reduce(function (acc, word) {
+      if ((word === "·" || word === "•") && acc.length) {
+        acc[acc.length - 1] += "\u00A0" + word;
+      } else {
+        acc.push(word);
+      }
+      return acc;
+    }, []);
     if (!words.length) return original;
 
     var result = [];
@@ -407,8 +415,20 @@
     el.textContent = preventDotLineStart(original);
   }
 
+  // Short card texts keep natural wrapping; only make sure a "·" stays with the word before it
+  function glueDots(el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      node.textContent = node.textContent.replace(/[ \u00A0]+(·|•)/g, "\u00A0$1");
+    }
+  }
+
   function polishAll() {
     document.querySelectorAll(PRETTY_SELECTOR).forEach(polishParagraph);
+    document
+      .querySelectorAll(".case-meta dt, .discover-box-body p, .erp-tool-tag, .ux-flow-node")
+      .forEach(glueDots);
     document
       .querySelectorAll(".experience-timeline-text, .experience-timeline-org")
       .forEach(polishDotSeparated);

@@ -7149,3 +7149,43 @@ p.erp-develop-prose {
   width: auto;
   max-width: var(--measure-lead);
 }
+
+/* Local Run Club carousels: same plain look as the ERP carousel (no frame, full width) */
+.case-block--design .design-carousel.case-image-box,
+.case-block--deliver .design-carousel.case-image-box {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.case-block--design .design-flow,
+.case-block--deliver .design-flow {
+  align-items: stretch;
+}
+
+.design-carousel--screens .design-carousel__viewport,
+.design-carousel--screens .design-carousel__slide img {
+  border-radius: 0;
+}
+
+.design-carousel__caption--rich {
+  width: 100%;
+  max-width: var(--measure-lead);
+  margin: 12px auto 0;
+}
+
+/* One caption style for every carousel */
+.design-carousel__label {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Card text wraps naturally and never leaves a lone word or dot */
+.case-accordion .discover-box-body p {
+  text-wrap: pretty;
+}
