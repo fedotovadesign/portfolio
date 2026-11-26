@@ -1,16 +1,1 @@
-/* Shared carousel UI fixes — load on any page with .design-carousel */
-
-/* Circle stroke on hover — no filled disc */
-.design-carousel__btn:hover,
-.design-carousel__btn:focus-visible {
-  background: transparent !important;
-  border-color: var(--ink) !important;
-  color: var(--ink) !important;
-}
-
-.design-carousel__btn:disabled:hover,
-.design-carousel__btn:disabled:focus-visible {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: var(--ink) !important;
-}
+/* Carousel controls are styled in style.css (thin arrows + dash pagination). */

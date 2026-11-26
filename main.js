@@ -366,9 +366,11 @@
       if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
 
       var leading = node.textContent.match(/^\s*/)[0];
+      var trailing = node.textContent.match(/\s*$/)[0];
       var original = sources[index];
       index += 1;
-      node.textContent = leading + polishText(original);
+      // keep the space next to inline tags (<strong>, <em>) so words do not run together
+      node.textContent = leading + polishText(original) + trailing;
     });
   }
 
@@ -632,8 +634,8 @@
   );
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var mobileAccordionMq = window.matchMedia("(max-width: 640px)");
-  var duration = 460;
-  var easing = "cubic-bezier(0.33, 1, 0.68, 1)";
+  var duration = 560;
+  var easing = "cubic-bezier(0.22, 1, 0.36, 1)";
 
   function prefersReduced() {
     return motionQuery.matches;
@@ -695,6 +697,22 @@
         ? "false"
         : "true"
     );
+
+    // Content inside an open panel can grow later (nested toggles, lazy images):
+    // never leave a fixed pixel height behind or the bottom gets clipped.
+    if (window.ResizeObserver) {
+      var inner = panel.querySelector(".case-accordion-panel-inner");
+      var observedItem = panel.closest(".case-accordion-item");
+      new ResizeObserver(function () {
+        if (
+          observedItem.classList.contains("is-open") &&
+          panel.dataset.animating !== "1" &&
+          panel.style.height !== "auto"
+        ) {
+          panel.style.height = "auto";
+        }
+      }).observe(inner);
+    }
   }
 
   function measurePanel(panel) {
@@ -741,11 +759,15 @@
       panel.style.height = startHeight + "px";
       panel.offsetHeight;
       panel.style.height = measurePanel(panel) + "px";
-      onTransitionEnd(panel, function () {
+      panel.dataset.animating = "1";
+      var settle = function () {
+        panel.dataset.animating = "0";
         if (item.classList.contains("is-open")) {
           panel.style.height = "auto";
         }
-      });
+      };
+      onTransitionEnd(panel, settle);
+      setTimeout(settle, ms + 80);
       return;
     }
 
@@ -773,18 +795,38 @@
   }
 
   function openAccordionItem(item, panel) {
-    items.forEach(function (entry) {
+    var trigger = item.querySelector(".case-accordion-trigger");
+    var before = trigger ? trigger.getBoundingClientRect().top : 0;
+    var itemIndex = items.indexOf(item);
+
+    var instantContainers = [];
+    items.forEach(function (entry, index) {
       if (entry !== item && entry.classList.contains("is-open")) {
-        setItemState(entry, false, false);
+        var below = index > itemIndex;
+        if (!below) {
+          // no padding transition either, so the layout settles at once
+          var box = entry.querySelector(".container");
+          if (box) {
+            box.style.transition = "none";
+            instantContainers.push(box);
+          }
+        }
+        // items below fold shut smoothly; items above close instantly
+        setItemState(entry, false, below);
       }
     });
 
-    if (!item.closest(".about-row")) {
-      window.scrollTo({
-        top: getTriggerScrollTop(item),
-        behavior: "auto",
-      });
+    // Closing a section above shifts the layout: keep the clicked header where it was
+    if (trigger && !item.closest(".about-row")) {
+      var shift = trigger.getBoundingClientRect().top - before;
+      if (shift) window.scrollBy({ top: shift, behavior: "auto" });
     }
+
+    requestAnimationFrame(function () {
+      instantContainers.forEach(function (box) {
+        box.style.transition = "";
+      });
+    });
 
     setItemState(item, true, true);
   }

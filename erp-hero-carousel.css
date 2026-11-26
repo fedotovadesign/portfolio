@@ -64,18 +64,3 @@
   line-height: 1.4;
   color: var(--muted);
 }
-
-/* All carousels: circle stroke on hover, no fill */
-.design-carousel__btn:hover,
-.design-carousel__btn:focus-visible {
-  background: transparent;
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.design-carousel__btn:disabled:hover,
-.design-carousel__btn:disabled:focus-visible {
-  background: transparent;
-  border-color: transparent;
-  color: var(--ink);
-}

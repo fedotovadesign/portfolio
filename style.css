@@ -1354,7 +1354,7 @@ a.about-row:focus-visible .about-row-arrow svg {
 
 .about-me__columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px 48px;
   width: 100%;
 }
@@ -1372,6 +1372,17 @@ a.about-row:focus-visible .about-row-arrow svg {
   padding-bottom: 56px;
 }
 
+/* Two columns on tablets: no divider at the start of each row */
+@media (max-width: 1000px) and (min-width: 641px) {
+  .about-me__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-me__col:nth-child(odd)::before {
+    display: none;
+  }
+}
+
 /* Vertical divider centered in the 48px gap between columns */
 .about-me__col + .about-me__col::before {
   content: "";
@@ -1383,14 +1394,23 @@ a.about-row:focus-visible .about-row-arrow svg {
   background: var(--line-strong);
 }
 
+.about-me__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .about-me p {
   margin: 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-  color: var(--ink-2);
-  text-wrap: pretty;
+  max-width: 16em;
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 .about-me__smile {
@@ -2999,6 +3019,36 @@ body.figma-modal-open {
   margin: 0;
 }
 
+.case-accordion {
+  counter-reset: acc-item;
+}
+
+.case-accordion-item {
+  position: relative;
+  counter-increment: acc-item;
+}
+
+/* Line that sweeps across the top of an item on hover and stays while open */
+.case-accordion-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.6;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.case-accordion-item.is-open::before,
+.case-accordion-item:has(.case-accordion-trigger:hover)::before {
+  transform: scaleX(1);
+}
+
 .case-accordion-trigger {
   width: 100%;
   display: flex;
@@ -3015,12 +3065,6 @@ body.figma-modal-open {
   letter-spacing: inherit;
   line-height: inherit;
   color: var(--ink);
-  transition: color 0.2s ease;
-}
-
-.case-accordion-trigger:hover,
-.case-accordion-item.is-open .case-accordion-trigger {
-  color: var(--ink);
 }
 
 .case-accordion-trigger:focus-visible {
@@ -3029,59 +3073,100 @@ body.figma-modal-open {
 }
 
 .case-accordion-title {
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-.case-accordion-badge {
-  flex-shrink: 0;
-  margin-left: auto;
-  margin-right: 10px;
   display: inline-flex;
   align-items: center;
-  padding: 6px 10px;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #000000;
-  background: #ffffff;
-  border-radius: var(--radius);
-  line-height: 1.35;
-  white-space: nowrap;
+  gap: 16px;
+  font: inherit;
+  letter-spacing: inherit;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.case-accordion-badge::before {
+.case-accordion-title::before {
+  content: counter(acc-item, decimal-leading-zero);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+/* A lone accordion needs no number */
+.case-accordion-item:only-child .case-accordion-title::before {
   display: none;
 }
 
-.case-accordion-item.is-open .case-accordion-badge,
-.case-accordion-item.is-open .case-accordion-badge--pulse {
-  opacity: 1;
+.case-accordion-trigger:hover .case-accordion-title::before,
+.case-accordion-item.is-open .case-accordion-title::before {
+  color: var(--ink);
 }
 
-.case-accordion-badge--stroke,
-.case-accordion-trigger:hover .case-accordion-badge--stroke,
-.case-accordion-trigger:focus-visible .case-accordion-badge--stroke,
-.case-accordion-item.is-open .case-accordion-badge--stroke {
+/* Label: thin outlined pill with a status dot */
+.case-accordion-badge,
+.case-accordion-badge--stroke {
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 1;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.case-accordion-badge::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.case-accordion-trigger:hover .case-accordion-badge,
+.case-accordion-trigger:focus-visible .case-accordion-badge,
+.case-accordion-item.is-open .case-accordion-badge {
   color: var(--ink);
   background: transparent;
-  border: 0.5px solid var(--ink);
+  border-color: var(--line-strong);
+}
+
+.case-accordion-trigger:hover .case-accordion-badge::before,
+.case-accordion-item.is-open .case-accordion-badge::before {
   opacity: 1;
 }
 
+/* Icon: plain plus that turns into minus */
 .case-accordion-icon {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
   position: relative;
   color: var(--muted);
-  transition: color 0.2s ease;
+  transition: color 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .case-accordion-trigger:hover .case-accordion-icon,
-.case-accordion-trigger:focus-visible .case-accordion-icon {
-  color: var(--accent);
+.case-accordion-trigger:focus-visible .case-accordion-icon,
+.case-accordion-item.is-open .case-accordion-icon {
+  color: var(--ink);
+}
+
+.case-accordion-item.is-open .case-accordion-icon {
+  transform: rotate(180deg);
 }
 
 .case-accordion-icon::before,
@@ -3094,20 +3179,58 @@ body.figma-modal-open {
   height: 1px;
   background: currentColor;
   transform: translate(-50%, -50%);
-  transition: transform 0.22s ease, opacity 0.22s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
 .case-accordion-icon::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.case-accordion-item.is-open .case-accordion-icon::before {
-  transform: translate(-50%, -50%) rotate(0deg);
-}
-
 .case-accordion-item.is-open .case-accordion-icon::after {
   transform: translate(-50%, -50%) rotate(0deg);
   opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-accordion-trigger:hover .case-accordion-title {
+    transform: translateX(6px);
+  }
+}
+
+/* Panel content eases in after the height starts opening, fades first on close */
+.case-accordion-panel-inner {
+  transition: opacity 0.3s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-accordion-item:not(.is-open) .case-accordion-panel-inner {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.case-accordion-item.is-open .case-accordion-panel-inner {
+  transition-delay: 0.12s;
+}
+
+/* Scope block on desktop is a static heading, not a toggle */
+.case-accordion--scope .case-accordion-item::before {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  .case-accordion--scope .case-accordion-title::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-accordion-item::before,
+  .case-accordion-title,
+  .case-accordion-icon,
+  .case-accordion-icon::before,
+  .case-accordion-icon::after,
+  .case-accordion-panel-inner {
+    transition: none;
+  }
 }
 
 .case-accordion-panel {
@@ -5273,72 +5396,131 @@ body.figma-modal-open {
 }
 
 .design-carousel__controls {
-  display: grid;
-  grid-template-columns: 36px 1fr 36px;
-  align-items: center;
-  gap: 8px;
-}
-
-.design-carousel__btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+/* Plain thin arrows, no ring */
+.design-carousel__btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--muted);
+  font-size: 0;
+  line-height: 0;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: color 0.25s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.design-carousel__btn::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
+
+.design-carousel__btn--prev {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E");
+}
+
+.design-carousel__btn--next {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
 }
 
 .design-carousel__btn:hover,
 .design-carousel__btn:focus-visible {
   background: transparent;
-  border-color: var(--ink);
   color: var(--ink);
 }
 
-.design-carousel__btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+.design-carousel__btn--prev:hover { transform: translateX(-3px); }
+.design-carousel__btn--next:hover { transform: translateX(3px); }
+
+.design-carousel__btn:focus-visible {
+  outline: 1px solid var(--line-strong);
+  outline-offset: 2px;
 }
 
-.design-carousel__btn:disabled:hover,
-.design-carousel__btn:disabled:focus-visible {
-  background: transparent;
-  border-color: transparent;
-  color: var(--ink);
-}
-
+/* Pagination: small quiet dots; the current one is bright */
 .design-carousel__dots {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 6px;
+  align-items: center;
+  gap: 0;
 }
 
 .design-carousel__dot {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  /* roomy hit area around a tiny dot */
+  width: 16px;
+  height: 24px;
   padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: var(--line);
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.design-carousel__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(242, 241, 236, 0.28);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .design-carousel__dot.is-active {
-  background: var(--ink);
-  transform: scale(1.15);
+  transform: none;
+  background: transparent;
 }
 
-.design-carousel__dot:hover,
+.design-carousel__dot.is-active::before {
+  background: var(--ink);
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.design-carousel__dot:hover::before,
+.design-carousel__dot:focus-visible::before {
+  background: rgba(242, 241, 236, 0.7);
+}
+
+.design-carousel__dot.is-active:hover::before {
+  background: var(--ink);
+}
+
 .design-carousel__dot:focus-visible {
-  background: var(--ink-2);
+  outline: none;
+}
+
+@media (max-width: 480px) {
+  .design-carousel__dot {
+    width: 12px;
+  }
+
+  .design-carousel__controls {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-carousel__btn,
+  .design-carousel__dot::before {
+    transition: none;
+  }
 }
 
 @media (max-width: 720px) {
@@ -5648,25 +5830,89 @@ body.figma-modal-open {
   text-align: center;
 }
 
-/* Case nav */
+/* Case nav: previous / next project (quiet: one hairline, small type) */
 .case-nav {
+  display: block;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.case-nav__grid {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  padding: 36px 0 64px;
+  gap: 24px;
+  padding: 28px 0 8px;
 }
 
-.case-nav a {
-  font-size: 12px;
+.case-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.case-nav__link--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.case-nav__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.2s ease;
 }
 
-.case-nav a:hover {
-  color: var(--accent);
+.case-nav__label svg {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-nav__num {
+  display: none;
+}
+
+.case-nav__title {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-nav__link:hover,
+  .case-nav__link:focus-visible {
+    color: var(--ink);
+  }
+
+  .case-nav__link--prev:hover .case-nav__label svg { transform: translateX(-4px); }
+  .case-nav__link--next:hover .case-nav__label svg { transform: translateX(4px); }
+}
+
+@media (max-width: 640px) {
+  .case-nav__grid {
+    gap: 16px;
+  }
+
+  .case-nav__title {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-nav__link,
+  .case-nav__label svg {
+    transition: none;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -5909,7 +6155,8 @@ body.figma-modal-open {
   }
 
   .about-me p {
-    font-size: 15px;
+    max-width: none;
+    font-size: 16px;
   }
 
   .nav {
@@ -6685,3 +6932,210 @@ body.figma-modal-open {
   }
 }
 
+
+/* ---- All case studies: one spacing and type scale inside accordion panels ----
+   32 panel top · 48 between groups · 24 within a group · 16 label→content · 12 grid gaps · 16 box padding */
+.case-accordion .case-accordion-panel-inner {
+  padding-top: 32px;
+}
+
+.case-accordion .case-block .case-block-subtitle {
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+.case-accordion-panel-inner > :first-child,
+.case-accordion .case-block .case-accordion-panel-inner > .case-block-subtitle:first-child {
+  margin-top: 0;
+}
+
+.erp-develop-prose,
+p.erp-develop-prose {
+  margin-bottom: 24px;
+}
+
+.erp-feature-stack {
+  gap: 48px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.erp-video-center {
+  margin-top: 24px;
+}
+
+.erp-validation-task-video.erp-video-center {
+  margin-top: 16px;
+}
+
+.erp-feature-title {
+  margin-bottom: 12px;
+}
+
+.erp-feature-text--tight,
+.erp-feature-text--tight:last-of-type {
+  margin-bottom: 20px;
+}
+
+.erp-develop-prose + .erp-handover-list {
+  margin-top: 0;
+}
+
+.erp-scope-grid,
+.erp-outcome-grid {
+  gap: 12px;
+}
+
+.erp-scope-panel,
+.erp-outcome-box,
+.case-accordion .case-meta--boxed > div {
+  padding: 16px;
+}
+
+.erp-kpi-method {
+  margin-top: 24px;
+  padding: 20px;
+}
+
+.case-accordion .case-block .erp-brainstorm-section + .erp-brainstorm-section {
+  margin-top: 20px;
+}
+
+.case-accordion .case-block .case-block-subtitle + .erp-brainstorm-section {
+  margin-top: 0;
+}
+
+.erp-brainstorm-tag {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .case-accordion .case-accordion-panel-inner {
+    padding-top: 24px;
+  }
+
+  .case-accordion .case-block .case-block-subtitle {
+    margin-top: 40px;
+  }
+
+  .erp-feature-stack {
+    gap: 40px;
+  }
+
+  .erp-scope-panel,
+  .erp-outcome-box,
+  .case-accordion .case-meta--boxed > div {
+    padding: 14px;
+  }
+
+  .erp-kpi-method {
+    padding: 16px 14px;
+  }
+}
+
+/* Type scale for case studies:
+   15 prose · 13 secondary text in boxes and notes · 12 chips and captions · 10 micro labels */
+.case-accordion-panel-inner .discover-box-body p,
+.case-accordion-panel-inner .erp-role-text,
+.case-accordion-panel-inner .erp-tools-note-item,
+.case-accordion-panel-inner .case-meta--boxed dd,
+.case-accordion-panel-inner .erp-validation-task-copy,
+.case-accordion-panel-inner .erp-tracked-note,
+.case-accordion-panel-inner .erp-outcome-text,
+.case-accordion-panel-inner .erp-kpi-method p,
+.case-accordion-panel-inner .erp-kpi-method li {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.case-accordion-panel-inner .erp-idea-card,
+.case-accordion-panel-inner .erp-priority-item,
+.case-accordion-panel-inner .erp-tool-tag,
+.case-accordion-panel-inner .ux-flow-node,
+.case-accordion-panel-inner .erp-task-metric,
+.erp-video-caption,
+.design-carousel__label {
+  font-size: 12px;
+}
+
+.case-accordion-panel-inner .discover-sub,
+.case-accordion-panel-inner p.erp-brainstorm-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+/* Plain paragraph before a block group: same 24px as everywhere else */
+.case-accordion .case-accordion-panel-inner > p {
+  margin-bottom: 24px;
+}
+
+.case-accordion .case-accordion-panel-inner > * + .erp-feature-stack,
+.case-accordion .case-accordion-panel-inner > * + .erp-outcome-grid,
+.case-accordion .case-accordion-panel-inner > * + .ux-flow {
+  margin-top: 24px;
+}
+
+.case-accordion .case-accordion-panel-inner > .case-block-subtitle + .erp-feature-stack,
+.case-accordion .case-accordion-panel-inner > .case-block-subtitle + .erp-outcome-grid,
+.case-accordion .case-accordion-panel-inner > .case-block-subtitle + .ux-flow {
+  margin-top: 0;
+}
+
+/* Flow diagram: phase headings share one rhythm (replaces inline styles) */
+.ux-flow-track .ux-flow-phase:not(:first-child) {
+  margin-top: 24px;
+}
+
+.ux-flow-phase__note {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ux-flow-actions--spaced {
+  margin-top: 8px;
+}
+
+/* Long glued word groups must never push text out of their box */
+.erp-outcome-text,
+.erp-role-text,
+.discover-box-body p {
+  overflow-wrap: break-word;
+}
+
+/* About me, quiet version: four plain columns, small type */
+.about-me__columns {
+  gap: 24px 32px;
+}
+
+.about-me__col {
+  gap: 12px;
+}
+
+/* Vertical divider centered in the 32px gap between columns */
+.about-me__col + .about-me__col::before {
+  left: -16px;
+}
+
+.about-me__label {
+  font-size: 10px;
+}
+
+.about-me p {
+  max-width: 240px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* About link: same button look as everywhere, with more air above */
+.about-me__link.btn {
+  margin-top: 24px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
