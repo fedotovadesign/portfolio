@@ -1182,6 +1182,18 @@ a.about-row:focus-visible .about-row-arrow svg {
   flex-direction: column;
   gap: 18px;
   min-width: 0;
+  position: relative;
+}
+
+/* Vertical divider centered in the 48px gap between columns */
+.about-me__col + .about-me__col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  width: 1px;
+  background: var(--line-strong);
 }
 
 .about-me p {
@@ -5656,6 +5668,10 @@ body.figma-modal-open {
 
   .about-me__col {
     gap: 14px;
+  }
+
+  .about-me__col + .about-me__col::before {
+    display: none;
   }
 
   .about-me p {
