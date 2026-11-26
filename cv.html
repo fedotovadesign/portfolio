@@ -34,7 +34,7 @@
         width: auto;
         height: auto;
         min-height: 100%;
-        background: #ececec;
+        background: #0b0b0d;
       }
       .cv-bar {
         display: flex;
@@ -44,34 +44,42 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 14px max(16px, calc((100% - 210mm) / 2));
-        background: #111;
-        color: #f3f3f3;
+        padding: 20px max(16px, calc((100% - 210mm) / 2));
+        background: #0b0b0d;
+        color: #f2f1ec;
       }
+      /* Same look as the portfolio buttons: thin outline, small caps */
       .cv-bar a {
-        color: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid rgba(242, 241, 236, 0.34);
+        border-radius: 4px;
+        background: transparent;
+        color: rgba(242, 241, 236, 0.78);
         font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        line-height: 1;
         text-transform: uppercase;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       }
-      .cv-bar a:hover { color: #fff; }
       .cv-bar-download {
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        border-radius: 999px;
-        padding: 8px 14px;
-        background: transparent;
+        color: #f2f1ec;
+        background: rgba(242, 241, 236, 0.04);
       }
-      .cv-bar-download:hover {
-        background: transparent;
+      .cv-bar a:hover,
+      .cv-bar a:focus-visible {
+        background: #08080a;
+        border-color: #fff;
         color: #fff;
-        border-color: rgba(255, 255, 255, 0.7);
       }
       .sheet {
         height: auto;
         min-height: 297mm;
-        margin: 28px auto 48px;
-        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+        margin: 12px auto 48px;
       }
     }
     @media screen and (max-width: 860px) {
@@ -80,10 +88,7 @@
         padding: 12px 14px;
         gap: 10px;
       }
-      .cv-bar a {
-        font-size: 10px;
-        letter-spacing: 0.08em;
-      }
+
       .cv-bar-back { min-width: 0; }
       .sheet-frame {
         position: relative;
@@ -376,7 +381,7 @@
 </head>
 <body>
   <div class="cv-bar">
-    <a class="cv-bar-back" href="welcome.html">Back to portfolio</a>
+    <a class="cv-bar-back" href="index.html">Portfolio</a>
     <a class="cv-bar-download" href="Product-Designer-Vera-Fedotova.pdf?v=3" download="Vera Fedotova Product Designer CV.pdf">Download as PDF</a>
   </div>
   <div class="sheet-frame">
