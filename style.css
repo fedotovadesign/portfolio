@@ -7139,3 +7139,13 @@ p.erp-develop-prose {
   color: var(--ink-2);
   font-weight: 500;
 }
+
+/* One reading width for running text on every case study (hero lead, panels, closing) */
+.case-block.case-block .erp-develop-prose.erp-develop-prose,
+.case-block.case-block p.erp-develop-prose,
+.case-accordion .case-accordion-panel-inner.case-accordion-panel-inner > p,
+.case-block.case-block .erp-feature-text.erp-feature-text,
+.case-block.case-block .erp-handover-list.erp-handover-list {
+  width: auto;
+  max-width: var(--measure-lead);
+}
