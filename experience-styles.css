@@ -147,9 +147,14 @@
 /* Domain line at the top of an expanded role */
 .experience-timeline-list li.experience-timeline-domain {
   padding-left: 0;
-  color: var(--muted);
+  color: var(--ink-2);
 }
 
 .experience-timeline-list li.experience-timeline-domain::before {
   content: none;
+}
+
+/* Company line (Astek · Full-time · Remote): brighter so it reads clearly */
+.experience-timeline-org {
+  color: var(--ink-2);
 }
