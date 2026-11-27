@@ -425,7 +425,11 @@
   }
 
   function polishAll() {
-    document.querySelectorAll(PRETTY_SELECTOR).forEach(polishParagraph);
+    document.querySelectorAll(PRETTY_SELECTOR).forEach(function (el) {
+      // card and box texts wrap naturally: no glued words, no forced breaks
+      if (el.closest(".discover-box-body, .erp-outcome-box, .erp-scope-panel, .erp-kpi-method")) return;
+      polishParagraph(el);
+    });
     document
       .querySelectorAll(".case-meta:not(.case-meta--flows) dt, .case-meta:not(.case-meta--flows) .discover-box-body p, .erp-tool-tag, .ux-flow-node")
       .forEach(glueDots);
