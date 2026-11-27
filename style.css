@@ -7457,6 +7457,8 @@ p.erp-develop-prose {
 
 /* Handover: same look as "How results were tracked" - divider above, label/text rows */
 .case-accordion .case-block .erp-handover-heading {
+  width: 100%;
+  max-width: none;
   margin-top: 48px;
   padding-top: 32px;
   border-top: 1px solid var(--line-strong);
