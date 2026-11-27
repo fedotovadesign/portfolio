@@ -7510,3 +7510,10 @@ p.erp-develop-prose {
 .case-accordion .case-meta.case-meta--cjm dd.discover-box-body > p {
   margin: 0;
 }
+
+/* Equal rhythm: every group (label + up to two text lines) has the same height, so the gap between groups is identical */
+@media (min-width: 641px) {
+  .case-accordion .case-meta.case-meta--cjm dd.discover-box-body > p {
+    min-height: 57px;
+  }
+}
