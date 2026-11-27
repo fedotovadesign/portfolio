@@ -2772,7 +2772,7 @@ body.figma-modal-open {
 
 .case-showcase--run-club .case-showcase-figure {
   margin: 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 11 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
