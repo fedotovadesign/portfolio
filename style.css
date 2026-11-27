@@ -7675,3 +7675,25 @@ p.erp-develop-prose {
   margin-left: 0;
   margin-right: 0;
 }
+
+/* Task scripts: no outer frame, number above the title, recordings centred */
+.case-accordion .erp-kpi-method {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.case-accordion .erp-validation-tasks .erp-validation-task {
+  padding-left: 0;
+}
+
+.case-accordion .erp-validation-tasks .erp-validation-task::before {
+  position: static;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.case-accordion .erp-kpi-method .erp-validation-task-video.erp-video-center {
+  margin-left: auto;
+  margin-right: auto;
+}
