@@ -1354,3 +1354,57 @@
     }
   });
 })();
+
+
+/* Copy email button: copies the address to the clipboard and confirms */
+(function () {
+  var buttons = document.querySelectorAll("[data-copy-email]");
+  if (!buttons.length) return;
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  buttons.forEach(function (button) {
+    var label = button.querySelector("[data-copy-label]");
+    var original = label ? label.textContent : "";
+    var timer;
+
+    function show(text) {
+      if (!label) return;
+      label.textContent = text;
+      button.classList.toggle("is-copied", text !== original);
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        label.textContent = original;
+        button.classList.remove("is-copied");
+      }, 1800);
+    }
+
+    button.addEventListener("click", function () {
+      var text = button.getAttribute("data-copy-email");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { show("Copied"); },
+          function () { show(fallbackCopy(text) ? "Copied" : "Copy failed"); }
+        );
+      } else {
+        show(fallbackCopy(text) ? "Copied" : "Copy failed");
+      }
+    });
+  });
+})();
