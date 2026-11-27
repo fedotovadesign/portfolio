@@ -7579,3 +7579,11 @@ p.erp-develop-prose {
   font-size: 13px;
   line-height: 1.6;
 }
+
+/* Impact lead sentence: larger and brighter than the NDA note below it */
+.case-block p.comarch-nda-note.impact-lead {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
