@@ -7759,3 +7759,10 @@ p.erp-develop-prose {
   color: #ffffff;
   opacity: 1;
 }
+
+/* Hero line: larger */
+.home-hero__lead {
+  max-width: none;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.4;
+}
