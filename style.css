@@ -7668,3 +7668,10 @@ p.erp-develop-prose {
   border: 0;
   border-radius: 0;
 }
+
+/* Task recordings: a compact size, aligned with the task text */
+.case-accordion .erp-kpi-method .erp-validation-task-video.erp-video-center {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: 0;
+}
