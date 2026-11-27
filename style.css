@@ -7614,3 +7614,57 @@ p.erp-develop-prose {
 .case-block--erp-closing .erp-closing-heading {
   font-size: clamp(18px, 2vw, 22px);
 }
+
+/* ---- ERP: every screen, prototype and recording uses the main carousel's size and look ----
+   up to 960px wide, centred, no frame, square corners, caption like the carousel label */
+.case-accordion .case-block--erp-develop .erp-feature,
+.case-accordion .case-block--erp-develop .erp-video-center {
+  width: 100%;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.case-accordion .case-block--erp-develop .case-image-box,
+.case-accordion .case-block--erp-develop .erp-video-frame,
+.case-accordion .case-block--erp-results .erp-video-frame,
+.case-accordion .erp-kpi-method .erp-video-frame {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.case-accordion .case-block--erp-develop .case-image-box img,
+.case-accordion .case-block--erp-develop .case-image-box video,
+.case-accordion .case-block--erp-develop .erp-video-frame video,
+.case-accordion .case-block--erp-results .erp-video-frame video,
+.case-accordion .erp-kpi-method .erp-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.case-accordion .case-block--erp-develop .erp-video-caption,
+.case-accordion .case-block--erp-results .erp-video-caption,
+.case-accordion .erp-kpi-method .erp-video-caption {
+  padding: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* beat the older .case-enoterra frame rules for recordings */
+.case-enoterra .case-accordion .case-block--erp-develop .case-image-box,
+.case-enoterra .case-accordion .case-block--erp-develop .erp-flow-video.case-image-box,
+.case-enoterra .case-accordion .case-block--erp-develop .erp-video-frame {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
