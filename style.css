@@ -7476,3 +7476,11 @@ p.erp-develop-prose {
   margin-right: 0;
   text-align: center;
 }
+
+/* Local Run Club designs carousel: a comfortable size, centred */
+.case-block--design .design-carousel.case-image-box {
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
