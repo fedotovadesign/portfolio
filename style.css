@@ -7580,10 +7580,28 @@ p.erp-develop-prose {
   line-height: 1.6;
 }
 
-/* Impact lead sentence: larger and brighter than the NDA note below it */
-.case-block p.comarch-nda-note.impact-lead {
+/* Impact: one framed callout on every case study (lead sentence + NDA note) */
+.impact-callout {
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.case-block .impact-callout__lead {
+  max-width: var(--measure-lead);
+  margin: 0;
   font-size: 16px;
   line-height: 1.65;
   color: var(--ink);
-  margin-bottom: 12px;
+  text-wrap: pretty;
+}
+
+.case-block .impact-callout__note {
+  max-width: var(--measure-lead);
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
 }
