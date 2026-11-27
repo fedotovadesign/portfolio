@@ -427,7 +427,7 @@
   function polishAll() {
     document.querySelectorAll(PRETTY_SELECTOR).forEach(polishParagraph);
     document
-      .querySelectorAll(".case-meta dt, .discover-box-body p, .erp-tool-tag, .ux-flow-node")
+      .querySelectorAll(".case-meta:not(.case-meta--flows) dt, .case-meta:not(.case-meta--flows) .discover-box-body p, .erp-tool-tag, .ux-flow-node")
       .forEach(glueDots);
     document
       .querySelectorAll(".experience-timeline-text, .experience-timeline-org")

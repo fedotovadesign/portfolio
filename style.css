@@ -7467,3 +7467,12 @@ p.erp-develop-prose {
 .erp-tracked--handover {
   margin: 16px 0 0;
 }
+
+/* Carousel captions sit centred under the full-width screens (not in a 720px box at the left) */
+.design-carousel .design-carousel__label {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: center;
+}
