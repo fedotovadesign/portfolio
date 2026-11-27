@@ -7455,24 +7455,13 @@ p.erp-develop-prose {
   }
 }
 
-/* Handover: the same label / text rows as "How results were tracked", in a hairline frame */
-.case-accordion .case-accordion-panel-inner.case-accordion-panel-inner > p.erp-handover-lead {
-  margin: 0 0 16px;
-  font-size: 13px;
-  color: var(--muted);
+/* Handover: same look as "How results were tracked" - divider above, label/text rows */
+.case-accordion .case-block .erp-handover-heading {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-strong);
 }
 
-.erp-tracked--framed {
-  margin: 0;
-  padding: 0 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.erp-tracked--framed .erp-tracked__row {
-  padding: 18px 0;
-}
-
-.erp-tracked--framed .erp-tracked__row:first-child {
-  padding-top: 18px;
+.erp-tracked--handover {
+  margin: 16px 0 0;
 }
