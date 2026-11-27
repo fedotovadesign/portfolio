@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=472" />
+  <link rel="stylesheet" href="style.css?v=476" />
   <link rel="stylesheet" href="erp-hero-carousel.css?v=12" />
   <link rel="stylesheet" href="carousel-ui.css?v=4" />
 </head>
@@ -196,10 +196,10 @@
         <div class="case-accordion-panel" id="accordion-erp-discovery" role="region" aria-labelledby="accordion-trigger-erp-discovery" hidden>
 
         <h3 class="case-block-subtitle">UX challenge</h3>
-        <p>
-          The ERP was built without design input: unclear order statuses, no operational home screen, and workarounds such as calling the warehouse.<br>
-          Goal — map the gaps with the team, redesign core flows, and validate before build.
-        </p>
+        <div class="erp-callout">
+          <p>The ERP was built without design input, leaving unclear order statuses, no operational home screen and workarounds such as calling the warehouse.</p>
+          <p><span class="erp-callout__label">Goal</span> Identify the gaps with the team, redesign the core flows and validate them before development.</p>
+        </div>
 
         <h3 class="case-block-subtitle">Workshop method</h3>
         <dl class="case-meta case-meta--erp-workshop case-meta--boxed">
@@ -353,8 +353,6 @@
         </h2>
         <div class="case-accordion-panel" id="accordion-erp-develop" role="region" aria-labelledby="accordion-trigger-erp-develop" hidden>
 
-        <p class="erp-develop-prose">Interactive coded prototypes of the dashboard, order statuses and AI substitution, validated with the team before handover.</p>
-
         <div class="erp-feature-stack">
           <article class="erp-feature">
             <h4 class="erp-feature-title">Operational Dashboard</h4>
@@ -392,7 +390,6 @@
 
           <article class="erp-feature">
             <h4 class="erp-feature-title">Order workflow &amp; wine substitution</h4>
-            <p class="erp-feature-text erp-feature-text--tight">Three statuses — <strong>Przygotowane</strong>, <strong>Wysłane</strong>, <strong>Anulowane</strong> — each change confirmed. Substitution: describe the need in AI chat → pick an alternative → pre-filled order.</p>
 
             <figure class="ux-flow ux-flow--collapsible ux-flow--before-video" id="ux-flow-orders">
               <button type="button" class="ux-flow-toggle" aria-expanded="false" aria-controls="ux-flow-orders-panel" id="ux-flow-orders-trigger">
@@ -476,9 +473,7 @@
         </div>
 
         <h3 class="case-block-subtitle">Validation</h3>
-        <div class="erp-develop-prose">
-          <p>The five discovery roles tested the prototype in moderated sessions, using the baseline task scripts plus stress cases for AI and order statuses.</p>
-        </div>
+        <p class="erp-callout">Validated in moderated sessions with all five discovery roles, using the baseline task scripts and additional stress cases for AI behaviour and order statuses.</p>
         <div class="erp-video-center">
           <figure class="case-image-box erp-video-frame erp-flow-video">
             <video class="erp-flow-video__player" autoplay loop muted playsinline preload="auto" width="1440" height="900" poster="images/erp-system/deliver/menu-tour-poster.jpg?v=8" src="images/erp-system/deliver/menu-tour.mp4?v=8" aria-label="Screen recording: express workflow of the Enoterra ERP system">
@@ -512,7 +507,7 @@
         </h2>
         <div class="case-accordion-panel" id="accordion-erp-results" role="region" aria-labelledby="accordion-trigger-erp-results" hidden>
 
-        <p class="erp-develop-prose">Same five roles and tasks, two rounds: old system vs. prototype.</p>
+        <p class="erp-callout">Two test rounds with the same five participants and tasks: legacy system versus interactive prototype.</p>
 
         <div class="erp-outcome-grid erp-kpi-grid">
           <article class="erp-outcome-box">
@@ -538,7 +533,12 @@
           <p>Each participant ran every script in role. Wording was fixed; order rotated between sessions to avoid learning bias.</p>
           <ol class="erp-validation-tasks">
             <li class="erp-validation-task">
-              <div class="erp-validation-task-copy"><strong>Morning check-in</strong> — <em>“Start your day — what needs action first?”</em> Scan Pulpit KPIs and notifications, then find orders needing attention in Zamówienia. <span class="erp-task-metric">Timed · frustration rated</span></div>
+              <div class="erp-validation-task-copy">
+                <p class="erp-task-title">Morning check-in</p>
+                <p class="erp-task-quote">“Start your day — what needs action first?”</p>
+                <p class="erp-task-desc">Scan Pulpit KPIs and notifications, then find orders needing attention in Zamówienia.</p>
+                <p class="erp-task-metric">Timed · frustration rated</p>
+              </div>
               <div class="erp-video-center erp-validation-task-video">
                 <figure class="case-image-box erp-video-frame erp-flow-video">
                   <video class="erp-flow-video__player" autoplay loop muted playsinline preload="auto" width="1440" height="900" poster="images/erp-system/deliver/task1-morning-checkin-poster.jpg?v=8" src="images/erp-system/deliver/task1-morning-checkin.mp4?v=8" aria-label="Screen recording: Task 1 morning check-in on the Enoterra prototype">
@@ -549,7 +549,12 @@
               </div>
             </li>
             <li class="erp-validation-task">
-              <div class="erp-validation-task-copy"><strong>Wine substitution</strong> — <em>“Client Win is out of Vino Prosecco Doc Treviso Extra Dry — find an alternative for 10 bottles and place the order.”</em> Account managers only; steps and “call the warehouse” workarounds were counted. <span class="erp-task-metric">Steps · frustration rated</span></div>
+              <div class="erp-validation-task-copy">
+                <p class="erp-task-title">Wine substitution</p>
+                <p class="erp-task-quote">“Client Win is out of Vino Prosecco Doc Treviso Extra Dry — find an alternative for 10 bottles and place the order.”</p>
+                <p class="erp-task-desc">Account managers only; steps and “call the warehouse” workarounds were counted.</p>
+                <p class="erp-task-metric">Steps · frustration rated</p>
+              </div>
               <div class="erp-video-center erp-validation-task-video">
                 <figure class="case-image-box erp-video-frame erp-flow-video">
                   <video class="erp-flow-video__player" autoplay loop muted playsinline preload="auto" width="1440" height="900" poster="images/erp-system/deliver/order-flow-poster.jpg?v=8" src="images/erp-system/deliver/order-flow.mp4?v=8" aria-label="Screen recording: Task 2 wine substitution on the Enoterra prototype">
@@ -560,7 +565,12 @@
               </div>
             </li>
             <li class="erp-validation-task">
-              <div class="erp-validation-task-copy"><strong>Order status change</strong> — <em>“Send order #2847 and cancel order #2812 — both require confirmation.”</em> Role-play with deliberate mis-clicks; wrong status picks, undos and re-edits were logged. <span class="erp-task-metric">Errors · frustration rated</span></div>
+              <div class="erp-validation-task-copy">
+                <p class="erp-task-title">Order status change</p>
+                <p class="erp-task-quote">“Send order #2847 and cancel order #2812 — both require confirmation.”</p>
+                <p class="erp-task-desc">Role-play with deliberate mis-clicks; wrong status picks, undos and re-edits were logged.</p>
+                <p class="erp-task-metric">Errors · frustration rated</p>
+              </div>
               <div class="erp-video-center erp-validation-task-video">
                 <figure class="case-image-box erp-video-frame erp-flow-video">
                   <video class="erp-flow-video__player" autoplay loop muted playsinline preload="auto" width="1440" height="900" poster="images/erp-system/deliver/task3-order-status-poster.jpg?v=8" src="images/erp-system/deliver/task3-order-status.mp4?v=8" aria-label="Screen recording: Task 3 order status change on the Enoterra prototype">
@@ -571,7 +581,12 @@
               </div>
             </li>
             <li class="erp-validation-task">
-              <div class="erp-validation-task-copy"><strong>Add product</strong> — <em>“Receive 240 bottles of Barolo Riserva 2018 from Fontanafredda — add to the system.”</em> Round 2 used AI chat with a confirm card; round 1 was a discussion of the manual path. <span class="erp-task-metric">Steps and time · frustration rated</span></div>
+              <div class="erp-validation-task-copy">
+                <p class="erp-task-title">Add product</p>
+                <p class="erp-task-quote">“Receive 240 bottles of Barolo Riserva 2018 from Fontanafredda — add to the system.”</p>
+                <p class="erp-task-desc">Round 2 used AI chat with a confirm card; round 1 was a discussion of the manual path.</p>
+                <p class="erp-task-metric">Steps and time · frustration rated</p>
+              </div>
               <div class="erp-video-center erp-validation-task-video">
                 <figure class="case-image-box erp-video-frame erp-flow-video">
                   <video class="erp-flow-video__player" autoplay loop muted playsinline preload="auto" width="1440" height="900" poster="images/erp-system/deliver/task4-add-product-poster.jpg?v=8" src="images/erp-system/deliver/task4-add-product.mp4?v=8" aria-label="Screen recording: Task 4 add product on the Enoterra prototype">
@@ -582,7 +597,12 @@
               </div>
             </li>
             <li class="erp-validation-task">
-              <div class="erp-validation-task-copy"><strong>Sales snapshot</strong> — <em>“The director asked for this month’s sales — find it in the system.”</em> Open Raporty → Sprzedaż, read revenue against the monthly target, then export a PDF or request an AI summary. <span class="erp-task-metric">Timed · frustration rated</span></div>
+              <div class="erp-validation-task-copy">
+                <p class="erp-task-title">Sales snapshot</p>
+                <p class="erp-task-quote">“The director asked for this month’s sales — find it in the system.”</p>
+                <p class="erp-task-desc">Open Raporty → Sprzedaż, read revenue against the monthly target, then export a PDF or request an AI summary.</p>
+                <p class="erp-task-metric">Timed · frustration rated</p>
+              </div>
               <div class="erp-video-center erp-validation-task-video">
                 <figure class="case-image-box erp-video-frame erp-flow-video">
                   <video class="erp-flow-video__player" autoplay loop muted playsinline preload="auto" width="1440" height="900" poster="images/erp-system/deliver/task5-sales-snapshot-poster.jpg?v=8" src="images/erp-system/deliver/task5-sales-snapshot.mp4?v=8" aria-label="Screen recording: Task 5 sales snapshot on the Enoterra prototype">
@@ -595,10 +615,12 @@
           </ol>
 
           <h4 class="erp-tracked-heading">How results were tracked</h4>
-          <p class="erp-tracked-note"><strong>Steps &amp; time</strong> — screen and clicks recorded in Lookback (paths, timestamps); errors and workarounds annotated live. Stopwatch on Tasks 1, 4 and 5.</p>
-          <p class="erp-tracked-note"><strong>Order errors</strong> — wrong status picks and re-edits in Task 3; baseline from workshop estimates (“how often per week”).</p>
-          <p class="erp-tracked-note"><strong>Warehouse calls</strong> — logged whenever a participant would call or message the warehouse; dropped in 4 of 5 Task 2 runs on the prototype.</p>
-          <p class="erp-tracked-note"><strong>Frustration</strong> — after each task: <em>“How frustrating was this task?”</em> (1 = not at all, 5 = very). Mean of 5 participants × 5 tasks = 25 ratings per round: <strong>4.2</strong> (old flow) → <strong>2.0</strong> (prototype).</p>
+          <dl class="erp-tracked">
+            <div class="erp-tracked__row"><dt>Steps &amp; time</dt><dd>Screen and clicks recorded in Lookback (paths, timestamps); errors and workarounds annotated live. Stopwatch on Tasks 1, 4 and 5.</dd></div>
+            <div class="erp-tracked__row"><dt>Order errors</dt><dd>Wrong status picks and re-edits in Task 3; baseline from workshop estimates (“how often per week”).</dd></div>
+            <div class="erp-tracked__row"><dt>Warehouse calls</dt><dd>Logged whenever a participant would call or message the warehouse; dropped in 4 of 5 Task 2 runs on the prototype.</dd></div>
+            <div class="erp-tracked__row"><dt>Frustration</dt><dd>Rated after each task: “How frustrating was this task?” (1 = not at all, 5 = very). Mean of 5 participants × 5 tasks = 25 ratings per round: <strong>4.2</strong> (legacy) → <strong>2.0</strong> (prototype).</dd></div>
+          </dl>
         </div>
 
 
@@ -609,8 +631,8 @@
 
     <section class="case-block case-block--erp-closing">
       <div class="container">
-        <h2 class="erp-closing-heading">Simplify the workflow first, then automate</h2>
-        <p class="erp-develop-prose">Workshops showed the core issue was structural, not a lack of AI. Fix the workflow first; automation pays off only on a solid foundation.</p>
+        <h2 class="erp-closing-heading">Workflow first, automation second</h2>
+        <p class="erp-develop-prose">Discovery showed the core problem was structural, not a shortage of AI. Automation creates value only when it is built on a clear, reliable workflow.</p>
       </div>
     </section>
 
