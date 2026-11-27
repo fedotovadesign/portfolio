@@ -7189,3 +7189,14 @@ p.erp-develop-prose {
 .case-accordion .discover-box-body p {
   text-wrap: pretty;
 }
+
+/* Experience: put the date, the dot and the role title on one text baseline
+   (the 11px caps date sat ~1.5px higher than the 15px title) */
+.experience-timeline-date {
+  position: relative;
+  top: 1.5px;
+}
+
+.experience-timeline-marker::before {
+  margin-top: 1.5px;
+}
