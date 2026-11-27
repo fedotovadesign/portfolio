@@ -143,3 +143,13 @@
     font-size: 13px;
   }
 }
+
+/* Domain line at the top of an expanded role */
+.experience-timeline-list li.experience-timeline-domain {
+  padding-left: 0;
+  color: var(--muted);
+}
+
+.experience-timeline-list li.experience-timeline-domain::before {
+  content: none;
+}
