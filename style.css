@@ -7341,3 +7341,116 @@ p.erp-develop-prose {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* ---- Closing takeaway: label, light heading left, text right ---- */
+.case-block--erp-closing .container {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: 64px;
+  row-gap: 20px;
+  align-items: start;
+}
+
+.case-block--erp-closing .section-label {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.case-block--erp-closing .erp-closing-heading {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.case-block--erp-closing .erp-develop-prose.erp-develop-prose {
+  max-width: 520px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line-strong);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .case-block--erp-closing .container {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+}
+
+/* ---- ERP callouts span the full width of the boxes below ---- */
+.case-accordion .case-accordion-panel-inner.case-accordion-panel-inner > .erp-callout {
+  max-width: none;
+  width: 100%;
+}
+
+.erp-callout > p {
+  max-width: var(--measure-lead);
+}
+
+/* ---- Task scripts: numbered rows with room to breathe ---- */
+.case-accordion .erp-validation-tasks {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  counter-reset: erp-task;
+}
+
+.case-accordion .erp-validation-tasks .erp-validation-task {
+  position: relative;
+  margin-bottom: 64px;
+  padding-left: 40px;
+  counter-increment: erp-task;
+}
+
+.case-accordion .erp-validation-tasks .erp-validation-task:last-child {
+  margin-bottom: 0;
+}
+
+.case-accordion .erp-validation-tasks .erp-validation-task::before {
+  content: counter(erp-task, decimal-leading-zero);
+  position: absolute;
+  top: 3px;
+  left: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.case-accordion .erp-validation-task-copy {
+  line-height: 1.7;
+}
+
+.case-accordion .erp-validation-task-copy .erp-task-title {
+  margin-bottom: 14px;
+}
+
+.case-accordion .erp-validation-task-copy .erp-task-quote {
+  margin-bottom: 14px;
+  padding: 2px 0 2px 16px;
+}
+
+.case-accordion .erp-validation-task-copy .erp-task-desc {
+  margin-bottom: 16px;
+}
+
+.case-accordion .erp-validation-task-video,
+.case-accordion .erp-validation-task-video.erp-video-center {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .case-accordion .erp-validation-tasks .erp-validation-task {
+    padding-left: 0;
+    margin-bottom: 48px;
+  }
+
+  .case-accordion .erp-validation-tasks .erp-validation-task::before {
+    position: static;
+    display: block;
+    margin-bottom: 8px;
+  }
+}
