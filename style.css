@@ -7573,3 +7573,9 @@ p.erp-develop-prose {
     min-height: 57px;
   }
 }
+
+/* Tools note: same size everywhere (matches the ERP note inside its panel) */
+.erp-scope-panel--tools .erp-tools-note-item {
+  font-size: 13px;
+  line-height: 1.6;
+}
