@@ -7697,3 +7697,8 @@ p.erp-develop-prose {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Task recordings: same size as the other ERP screens and the main carousel */
+.case-accordion .erp-kpi-method .erp-validation-task-video.erp-video-center {
+  max-width: 960px;
+}
