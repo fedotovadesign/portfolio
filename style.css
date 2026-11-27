@@ -7766,3 +7766,8 @@ p.erp-develop-prose {
   font-size: clamp(20px, 2.6vw, 30px);
   line-height: 1.4;
 }
+
+/* Services: no vertical dividers between columns */
+.about-me__col + .about-me__col::before {
+  display: none;
+}
