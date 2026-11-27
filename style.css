@@ -7747,3 +7747,15 @@ p.erp-develop-prose {
   border-color: #ffffff;
   color: #ffffff;
 }
+
+/* LinkedIn: same colour as the Copy email button, whiter on hover */
+.contact-tonik-social {
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+
+.contact-tonik-social:hover,
+.contact-tonik-social:focus-visible {
+  color: #ffffff;
+  opacity: 1;
+}
