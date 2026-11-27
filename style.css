@@ -7604,3 +7604,13 @@ p.erp-develop-prose {
   line-height: 1.5;
   color: var(--muted);
 }
+
+/* Closing takeaway: smaller label and heading */
+.case-block.case-block--erp-closing .section-label {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.case-block--erp-closing .erp-closing-heading {
+  font-size: clamp(18px, 2vw, 22px);
+}
