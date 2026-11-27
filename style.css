@@ -7517,3 +7517,37 @@ p.erp-develop-prose {
     min-height: 57px;
   }
 }
+
+/* Needs & pains, personas, core flows: same aligned rows as the journey map
+   (title row + one row per group; every card in a row shares row heights) */
+.case-accordion .case-meta.case-meta--needs > div,
+.case-accordion .case-meta.case-meta--personas > div,
+.case-accordion .case-meta.case-meta--flows > div {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+.case-accordion .case-meta.case-meta--needs dd.discover-box-body,
+.case-accordion .case-meta.case-meta--personas dd.discover-box-body,
+.case-accordion .case-meta.case-meta--flows dd.discover-box-body {
+  display: contents;
+}
+
+.case-accordion .case-meta.case-meta--needs dd.discover-box-body > p,
+.case-accordion .case-meta.case-meta--personas dd.discover-box-body > p,
+.case-accordion .case-meta.case-meta--flows dd.discover-box-body > p {
+  margin: 0;
+}
+
+@media (min-width: 641px) {
+  .case-accordion .case-meta.case-meta--needs dd.discover-box-body > p {
+    min-height: 57px;
+  }
+
+  .case-accordion .case-meta.case-meta--personas dd.discover-box-body > p,
+  .case-accordion .case-meta.case-meta--flows dd.discover-box-body > p {
+    min-height: 36px;
+  }
+}
