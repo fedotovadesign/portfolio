@@ -1368,7 +1368,7 @@ a.about-row:focus-visible .about-row-arrow svg {
 }
 
 /* Even rhythm between sections: bottom 56 + next section's top = same gap everywhere */
-#about {
+#services {
   padding-bottom: 56px;
 }
 
@@ -7701,4 +7701,20 @@ p.erp-develop-prose {
 /* Task recordings: same size as the other ERP screens and the main carousel */
 .case-accordion .erp-kpi-method .erp-validation-task-video.erp-video-center {
   max-width: 960px;
+}
+
+/* Services: four columns, two short lines each */
+.about-me__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.about-me__list li {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
 }

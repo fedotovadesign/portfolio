@@ -68,7 +68,7 @@
       if (isHome) {
         if ((href === "index.html" || href === "./index.html") && !hash) {
           link.classList.add("active");
-        } else if (href === "#about" && hash === "#about") {
+        } else if (href === "#services" && hash === "#services") {
           link.classList.add("active");
         } else if (href === "#experience" && hash === "#experience") {
           link.classList.add("active");
