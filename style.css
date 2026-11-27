@@ -7580,13 +7580,12 @@ p.erp-develop-prose {
   line-height: 1.6;
 }
 
-/* Impact: one framed callout on every case study (lead sentence + NDA note) */
+/* Impact: one callout on every case study (lead sentence + NDA note), a thin rule on the left only */
 .impact-callout {
   margin: 0 0 32px;
-  padding: 20px 24px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--ink);
-  border-radius: var(--radius);
+  padding: 2px 0 2px 20px;
+  border: 0;
+  border-left: 1px solid var(--ink);
 }
 
 .case-block .impact-callout__lead {
