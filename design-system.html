@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=511" />
+  <link rel="stylesheet" href="style.css?v=521" />
   <link rel="stylesheet" href="erp-hero-carousel.css?v=12" />
-  <link rel="stylesheet" href="design-system.css?v=18" />
+  <link rel="stylesheet" href="design-system.css?v=20" />
   <link rel="stylesheet" href="carousel-ui.css?v=4" />
   <link rel="stylesheet" href="contact-embed-mobile.css?v=1" />
 </head>
@@ -35,41 +35,45 @@
   <main>
     <a class="page-back" href="index.html" aria-label="Back to home">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Back</span>
+      <span>Back to home</span>
     </a>
     <section class="case-hero">
       <div class="container">
         <p class="section-label">Case study · SaaS · Loyalty</p>
         <h1 class="hero-title">Loom Loyalty</h1>
         <p class="hero-sub">Shopify loyalty · AI setup · Design system</p>
-        <p class="section-lead">
-          Shopify loyalty where AI helps merchants launch and manage a program from dashboard.
-        </p>
 
         <dl class="case-meta case-meta--hero-aligned">
           <div>
             <dt>Role</dt>
-            <dd>Product Designer ·<br>UX/UI</dd>
+            <dd>Product Designer · UX/UI</dd>
           </div>
           <div>
             <dt>Scope</dt>
-            <dd>Prototype · Product ·<br>Design system</dd>
+            <dd>Prototype · Product · Design system</dd>
           </div>
           <div>
             <dt>Status</dt>
-            <dd>In progress ·<br>Expanding</dd>
+            <dd>In progress · Expanding</dd>
           </div>
           <div>
             <dt>Focus</dt>
-            <dd>Onboarding · AI assistant ·<br>Dashboard</dd>
+            <dd>Onboarding · AI assistant · Dashboard</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="case-block case-block--erp">
+    <div class="case-accordion case-accordion--scope">
+    <section class="case-block case-block--erp case-accordion-item" data-accordion-mobile>
       <div class="container">
-        <h3 class="case-block-subtitle">Scope</h3>
+        <h2 class="case-accordion-heading">
+          <button type="button" class="case-accordion-trigger" aria-expanded="true" aria-controls="accordion-loom-scope" id="accordion-trigger-loom-scope">
+            <span class="case-accordion-title">Scope</span>
+            <span class="case-accordion-icon" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="case-accordion-panel" id="accordion-loom-scope" role="region" aria-labelledby="accordion-trigger-loom-scope">
         <div class="erp-scope-grid">
           <article class="erp-scope-panel">
             <h4 class="erp-scope-title">Designer role</h4>
@@ -99,11 +103,17 @@
               <li class="erp-tool-tag"><span class="erp-tool-dot erp-tool-dot--blue" aria-hidden="true"></span>Cursor AI · Claude</li>
               <li class="erp-tool-tag"><span class="erp-tool-dot erp-tool-dot--gold" aria-hidden="true"></span>Variables &amp; tokens</li>
             </ul>
-            <p class="erp-tools-note"><span class="erp-tools-note-item">Figma&nbsp;— product screens, flows, and the Loom component library.</span> <span class="erp-tools-note-item">Cursor AI · Claude&nbsp;— interactive prototype and AI-ready component context.</span> <span class="erp-tools-note-item">Tokens&nbsp;— semantic colour, spacing, and type mapped for design and code.</span></p>
+            <p class="erp-tools-note erp-tools-note--stack">
+              <span class="erp-tools-note-item">Figma&nbsp;— product screens, flows, and the Loom component library.</span>
+              <span class="erp-tools-note-item">Cursor AI · Claude&nbsp;— interactive prototype and AI-ready component context.</span>
+              <span class="erp-tools-note-item">Tokens&nbsp;— semantic colour, spacing, and type mapped for design and code.</span>
+            </p>
           </article>
+        </div>
         </div>
       </div>
     </section>
+    </div>
 
     <section class="case-showcase case-showcase--erp case-showcase--loom" aria-label="Loom Loyalty product screens">
       <div class="container">
@@ -430,7 +440,7 @@
           <span class="case-nav__title">Enoterra ERP System</span>
         </a>
         <a class="case-nav__link case-nav__link--next" href="local-run-club.html" rel="next">
-          <span class="case-nav__label"><span class="case-nav__num">02</span><span>Next</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="case-nav__label"><span class="case-nav__num">03</span><span>Next</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="case-nav__title">Local Run Club App</span>
         </a>
       </div>

@@ -341,3 +341,19 @@ html.case-embed .case-showcase--loom .container {
   padding-right: clamp(18px, 2.5vw, 32px);
 }
 
+
+/* Loom Scope block: same spacing as the ERP case (no extra top padding inside the panel) */
+@media (min-width: 641px) {
+  .case-accordion--scope .case-accordion-panel-inner {
+    padding-top: 0;
+  }
+}
+
+/* Loom Scope cards: same gap and padding as the ERP case */
+.case-accordion--scope .erp-scope-grid {
+  gap: 16px;
+}
+
+.case-accordion--scope .erp-scope-panel {
+  padding: 20px 22px;
+}
