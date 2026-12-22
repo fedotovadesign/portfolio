@@ -7589,7 +7589,7 @@ p.erp-develop-prose {
 /* Hero line: larger */
 .home-hero__lead {
   max-width: none;
-  font-size: clamp(18px, 2.2vw, 26px);
+  font-size: clamp(17px, 2vw, 24px);
   line-height: 1.4;
 }
 
@@ -7729,5 +7729,67 @@ p.erp-develop-prose {
 
   .about-me__col {
     flex: 0 0 auto;
+  }
+}
+
+/* Project row that is not published yet: not a link, but reacts to hover like the others */
+.about-row--soon .about-row-head {
+  cursor: default;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-row--soon:hover .about-row-head {
+    color: var(--ink);
+  }
+
+  .about-row--soon:hover .about-row-icon {
+    color: var(--ink);
+    transform: translateX(6px);
+  }
+
+  .about-row--soon:hover .about-row-title {
+    transform: translateX(12px);
+  }
+
+  .about-row--soon:hover .about-row-preview--label {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  .about-accordion:has(.about-row--soon:hover) a.about-row {
+    opacity: 0.6;
+  }
+}
+
+/* Hero eyebrow: role line above the greeting, same hairline + small caps as the rest of the site */
+.home-hero__role {
+  margin-bottom: 18px;
+}
+
+.home-hero__role::before {
+  transform-origin: left center;
+  animation: hero-role-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@keyframes hero-role-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__role::before {
+    animation: none;
+  }
+}
+
+.home-hero .home-hero__title {
+  padding-top: 0;
+}
+
+@media (min-width: 901px) {
+  .home-hero__status {
+    top: -1px;
   }
 }
