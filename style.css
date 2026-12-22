@@ -7765,7 +7765,8 @@ p.erp-develop-prose {
 
 /* Hero eyebrow: role line above the greeting, same hairline + small caps as the rest of the site */
 .home-hero__role {
-  margin-bottom: 18px;
+  margin-bottom: 26px;
+  line-height: 1;
 }
 
 .home-hero__role::before {
@@ -7790,6 +7791,12 @@ p.erp-develop-prose {
 
 @media (min-width: 901px) {
   .home-hero__status {
-    top: -1px;
+    top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-hero__role {
+    margin-bottom: 18px;
   }
 }
