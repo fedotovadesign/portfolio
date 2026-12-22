@@ -7800,3 +7800,179 @@ p.erp-develop-prose {
     margin-bottom: 18px;
   }
 }
+
+/* Employment: two boxed cards, deliberately different from the project list above */
+.employment {
+  padding-top: 24px;
+}
+
+.employment .section-label {
+  margin-bottom: 20px;
+}
+
+.employment__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.employment-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 168px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.employment-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: auto;
+  padding-bottom: 28px;
+}
+
+.employment-card__date {
+  font-family: "Roboto Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.employment-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.employment-card__tag--current::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+
+.employment-card__title {
+  padding-right: 32px;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.employment-card__meta {
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+}
+
+.employment-card__arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.employment-card__arrow svg {
+  display: block;
+}
+
+.employment-card__arrow svg path {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .employment-card:hover,
+  .employment-card:focus-visible {
+    border-color: var(--line-strong);
+    background-color: var(--surface-2);
+  }
+
+  .employment-card:hover .employment-card__arrow,
+  .employment-card:focus-visible .employment-card__arrow {
+    color: var(--ink);
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (max-width: 720px) {
+  .employment__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .employment-card {
+    min-height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .employment-card,
+  .employment-card__arrow {
+    transition: none;
+  }
+}
+
+/* Top navigation: section links (Projects, Employment) sit quietly next to the CV link */
+.nav-links a[data-nav-section] {
+  color: var(--muted);
+}
+
+.nav-links a[data-nav-section]:hover,
+.nav-links a[data-nav-section]:focus-visible,
+.nav-links a[data-nav-section].active {
+  color: var(--ink);
+}
+
+#projects,
+#employment {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 14px;
+  }
+}
+
+/* Top navigation links: sentence case (the logo keeps its caps) */
+.nav-links {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 16px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-links {
+    gap: 12px;
+    font-size: 11.5px;
+  }
+}

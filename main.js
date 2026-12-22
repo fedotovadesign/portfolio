@@ -1408,3 +1408,38 @@
     });
   });
 })();
+
+/* Homepage: highlight the nav link of the section that is currently in view */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-nav-section]"));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+
+  var sections = links
+    .map(function (link) {
+      return { link: link, el: document.getElementById(link.getAttribute("data-nav-section")) };
+    })
+    .filter(function (item) { return item.el; });
+  if (!sections.length) return;
+
+  var visible = {};
+
+  function update() {
+    var current = null;
+    sections.forEach(function (item) {
+      if (visible[item.el.id]) current = item;
+    });
+    sections.forEach(function (item) {
+      var on = item === current;
+      item.link.classList.toggle("active", on);
+      if (on) item.link.setAttribute("aria-current", "true");
+      else item.link.removeAttribute("aria-current");
+    });
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
+    update();
+  }, { rootMargin: "-40% 0px -50% 0px" });
+
+  sections.forEach(function (item) { observer.observe(item.el); });
+})();
