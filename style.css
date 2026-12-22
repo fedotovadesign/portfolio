@@ -7557,11 +7557,11 @@ p.erp-develop-prose {
   background: transparent;
   color: var(--ink-2);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   line-height: 1;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -7844,26 +7844,6 @@ p.erp-develop-prose {
   font-size: 11px;
   letter-spacing: 0.02em;
   color: var(--muted);
-}
-
-.employment-card__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--muted);
-}
-
-.employment-card__tag--current::before {
-  content: "";
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ink-2);
 }
 
 .employment-card__title {
