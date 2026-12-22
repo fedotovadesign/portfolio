@@ -7577,6 +7577,9 @@ p.erp-develop-prose {
 /* LinkedIn: same colour as the Copy email button, whiter on hover */
 .contact-tonik-social {
   color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
   transition: color 0.2s ease;
 }
 
