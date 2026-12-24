@@ -7804,7 +7804,7 @@ p.erp-develop-prose {
   }
 }
 
-/* Employment: two boxed cards, deliberately different from the project list above */
+/* Design roles and scope: two boxed cards, deliberately different from the project list above */
 .employment {
   padding-top: 24px;
 }
@@ -7824,13 +7824,13 @@ p.erp-develop-prose {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-height: 168px;
-  padding: 20px 22px;
+  min-height: 128px;
+  padding: 18px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  transition: border-color 0.3s ease;
 }
 
 .employment-card__top {
@@ -7839,7 +7839,7 @@ p.erp-develop-prose {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: auto;
-  padding-bottom: 28px;
+  padding-bottom: 16px;
 }
 
 .employment-card__date {
@@ -7850,7 +7850,6 @@ p.erp-develop-prose {
 }
 
 .employment-card__title {
-  padding-right: 32px;
   font-size: clamp(18px, 1.8vw, 22px);
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -7864,37 +7863,10 @@ p.erp-develop-prose {
   color: var(--muted);
 }
 
-.employment-card__arrow {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  display: block;
-  width: 18px;
-  height: 18px;
-  color: var(--muted);
-  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.employment-card__arrow svg {
-  display: block;
-}
-
-.employment-card__arrow svg path {
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .employment-card:hover,
   .employment-card:focus-visible {
     border-color: var(--line-strong);
-    background-color: var(--surface-2);
-  }
-
-  .employment-card:hover .employment-card__arrow,
-  .employment-card:focus-visible .employment-card__arrow {
-    color: var(--ink);
-    transform: translate(3px, -3px);
   }
 }
 
@@ -7904,18 +7876,17 @@ p.erp-develop-prose {
   }
 
   .employment-card {
-    min-height: 140px;
+    min-height: 116px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .employment-card,
-  .employment-card__arrow {
+  .employment-card {
     transition: none;
   }
 }
 
-/* Top navigation: section links (Projects, Employment) sit quietly next to the CV link */
+/* Top navigation: the Projects section link sits quietly next to the CV link */
 .nav-links a[data-nav-section] {
   color: var(--muted);
 }
